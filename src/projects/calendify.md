@@ -10,6 +10,8 @@ logo: calendify
 ---
 Calendify is the publishing platform within Momentful I/O. It gives organizations, communities and individuals a place to publish and maintain temporal content, making it available for people to follow and for other applications to use. The idea is simple: publish once, reuse everywhere.
 
-Calendify brings publishing, hosting and subscriptions together. Publishers can organize and manage their content, while readers can subscribe to the calendars that matter to them. Events are one possible content type, alongside other forms of content organized around time. As part of Momentful I/O’s open infrastructure, Calendify is being developed to support independent publishers and make their content reusable across websites and applications.
+Calendify Core is a Symfony bundle for creating and publishing temporal content. It supports calendars with events, schedules with sessions, and programmes with their own entries. Applications can work with this content through the PHP Library API or the optional REST API.
 
-You can explore Calendify today at [calendify.com](https://calendify.com), which serves as a showroom and reference implementation. This existing implementation is closed source: its source code is not currently publicly available and serves only as a case study. A new open-source implementation is in development and will be available soon for public use.
+Calendify Core was released as open-source software under the MPL-2.0 license on December 6, 2026. You can find the source code on [GitHub](https://github.com/momentful-io/calendify-core) and the [`calendify/core` package on Packagist](https://packagist.org/packages/calendify/core). The current release is an experimental alpha intended for testing and evaluation. The project recommends waiting for a later release before using it in production.
+
+The calendar community at [calendify.com](https://calendify.com) has been in use since 2020 and remains a reference for the kinds of applications you can build with Calendify Core.
