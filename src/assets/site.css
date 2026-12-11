@@ -46,10 +46,10 @@
   --text: #000;
   --heading: #333;
   --muted: #4d4d4d;
-  /* Closest values to the supplied #808080 / #ff0066 that keep WCAG AA (4.5:1) on #fff and #ececec. */
+  /* Navigation and inline link colors meet WCAG AA on their light backgrounds. */
   --nav: #767676;
   --link: #d1005a;
-  --hero-link: #d1005a;
+  --hero-link: #ff0066;
   --border-opacity: 0;
   --focus: #005fcc;
 }
@@ -65,7 +65,6 @@
   --muted: #a6a6a6;
   --nav: #8c8c8c;
   --link: #ff0066;
-  --hero-link: #ff7597;
   --border-opacity: 1;
   --focus: #80bdff;
 }
@@ -82,7 +81,6 @@
     --muted: #a6a6a6;
     --nav: #8c8c8c;
     --link: #ff0066;
-    --hero-link: #ff7597;
     --border-opacity: 1;
     --focus: #80bdff;
   }
@@ -177,7 +175,7 @@ svg {
   gap: 15px;
   align-items: center;
   text-decoration: none;
-  color: var(--text);
+  color: var(--nav);
   font-size: 27px;
   white-space: nowrap;
   letter-spacing: 0;
@@ -205,6 +203,7 @@ nav {
   text-decoration: none;
   font-size: 18px;
 }
+.brand:hover,
 #navigation a:hover,
 #navigation a[aria-current] {
   color: var(--text);
@@ -223,7 +222,7 @@ nav {
 .hero h1 {
   font-size: 34px;
   line-height: 1.2;
-  margin-bottom: 26px;
+  margin-bottom: 24px;
   letter-spacing: 0;
   color: var(--heading);
 }
@@ -232,7 +231,7 @@ nav {
   line-height: 1.32;
   color: var(--muted);
   max-width: 725px;
-  margin-bottom: 18px;
+  margin-bottom: 24px;
 }
 .learn-more {
   display: inline-flex;
@@ -240,15 +239,21 @@ nav {
   min-height: 30px;
   font-size: 18px;
   font-weight: 700;
-  color: var(--hero-link);
+  padding: 7px 16px;
+  border-radius: 16px;
+  background-color: var(--hero-link);
+  color: var(--bg);
   text-decoration: none;
+}
+.learn-more:hover {
+  background-color: var(--heading);
 }
 .projects {
   padding-top: 40px;
 }
 .projects h2 {
   font-size: 30px;
-  font-weight: 200;
+  font-weight: 250;
   margin-bottom: 32px;
 }
 .project-list {
@@ -535,7 +540,7 @@ select:hover + .icon {
   .hero p {
     font-size: 18px;
     line-height: 1.28;
-    margin-bottom: 12px;
+    margin-bottom: 20px;
   }
   .learn-more {
     font-size: 17px;
