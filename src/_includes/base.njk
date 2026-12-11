@@ -19,7 +19,7 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="/" aria-label="Momentful I/O — homepage">{% graphic 'momentful-io', 'logo' %}<span><strong>Momentful</strong> I/O</span></a>
+      <a class="brand" href="/">{% graphic 'momentful-io', 'logo' %}<span><strong>Momentful</strong> I/O</span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Open navigation" hidden>{% graphic 'menu' %}</button>
       <nav id="navigation" aria-label="Main navigation">
         {% for item in navigation %}<a href="{{ item.url }}"{% if page.url == item.url and item.url != '/' %} aria-current="page"{% endif %}>{% graphic item.icon %}{{ item.label }}</a>{% endfor %}
