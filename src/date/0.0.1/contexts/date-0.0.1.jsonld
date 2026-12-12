@@ -1,0 +1,163 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "@protected": true,
+    "@vocab": "https://momentful.io/date/vocab#",
+    "date": "https://momentful.io/date/vocab#",
+    "schema": "https://schema.org/",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "id": "@id",
+    "type": "@type",
+    "publisher": {
+      "@id": "date:publisher",
+      "@type": "@id"
+    },
+    "subject": {
+      "@id": "date:subject",
+      "@type": "@id"
+    },
+    "sourceType": {
+      "@id": "date:sourceType",
+      "@type": "@id"
+    },
+    "profile": {
+      "@id": "date:profile",
+      "@type": "@id"
+    },
+    "search": {
+      "@id": "date:search",
+      "@type": "@id"
+    },
+    "submission": {
+      "@id": "date:submission",
+      "@type": "@id"
+    },
+    "next": {
+      "@id": "date:next",
+      "@type": "@id"
+    },
+    "eventStatus": {
+      "@id": "schema:eventStatus",
+      "@type": "@id"
+    },
+    "license": {
+      "@id": "schema:license",
+      "@type": "@id"
+    },
+    "contentTypes": {
+      "@id": "date:contentTypes",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "topics": {
+      "@id": "date:topics",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "profiles": {
+      "@id": "date:profiles",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "requiredExtensions": {
+      "@id": "date:requiredExtensions",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "name": {
+      "@id": "schema:name",
+      "@container": "@language",
+      "@language": null
+    },
+    "summary": {
+      "@id": "schema:description",
+      "@container": "@language",
+      "@language": null
+    },
+    "alt": {
+      "@id": "date:alt",
+      "@container": "@language",
+      "@language": null
+    },
+    "url": {
+      "@id": "schema:url",
+      "@type": "@id"
+    },
+    "href": {
+      "@id": "schema:contentUrl",
+      "@type": "@id"
+    },
+    "mediaType": "schema:encodingFormat",
+    "contentLanguages": {
+      "@id": "schema:inLanguage",
+      "@container": "@set"
+    },
+    "location": "schema:location",
+    "geo": "schema:geo",
+    "latitude": "schema:latitude",
+    "longitude": "schema:longitude",
+    "address": "schema:address",
+    "streetAddress": "schema:streetAddress",
+    "postalCode": "schema:postalCode",
+    "addressLocality": "schema:addressLocality",
+    "addressCountry": "schema:addressCountry",
+    "width": "schema:width",
+    "height": "schema:height",
+    "keywords": {
+      "@id": "schema:keywords",
+      "@container": "@set"
+    },
+    "updated": {
+      "@id": "schema:dateModified",
+      "@type": "xsd:dateTime"
+    },
+    "asOf": {
+      "@id": "date:asOf",
+      "@type": "xsd:dateTime"
+    },
+    "start": "schema:startDate",
+    "end": "schema:endDate",
+    "at": "date:at",
+    "extensions": {
+      "@id": "date:extensions",
+      "@type": "@json"
+    },
+    "selector": {
+      "@id": "date:selector",
+      "@type": "@json"
+    },
+    "items": {
+      "@id": "schema:itemListElement"
+    },
+    "from": {
+      "@id": "date:from",
+      "@type": "xsd:dateTime"
+    },
+    "until": {
+      "@id": "date:until",
+      "@type": "xsd:dateTime"
+    },
+    "expires": {
+      "@id": "schema:expires",
+      "@type": "xsd:dateTime"
+    },
+    "relations": {
+      "@id": "date:relations"
+    },
+    "predicate": {
+      "@id": "date:predicate",
+      "@type": "@id"
+    },
+    "target": {
+      "@id": "date:target",
+      "@type": "@id"
+    },
+    "eventAttendanceMode": {
+      "@id": "schema:eventAttendanceMode",
+      "@type": "@id"
+    },
+    "virtualLocation": "schema:location",
+    "VirtualLocation": "schema:VirtualLocation",
+    "addressRegion": "schema:addressRegion"
+  }
+}

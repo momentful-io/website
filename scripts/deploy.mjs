@@ -231,11 +231,13 @@ export async function collectFiles(output) {
   const files = [];
   async function walk(directory) {
     for (const entry of await readdir(directory, { withFileTypes: true })) {
+      const dateRules = entry.isFile() && relative(output, resolve(directory, entry.name))
+        .split(sep).join('/') === 'date/.htaccess';
       // A misplaced credential/source file must stop deployment, rather than be silently sent.
       if (
-        /^\.|^(?:cms|editor|node_modules|src|scripts|tests)$/i.test(
+        (!dateRules && /^\.|^(?:cms|editor|node_modules|src|scripts|tests)$/i.test(
           entry.name,
-        ) ||
+        )) ||
         /\.(?:pem|ppk|key|env|md|mjs|cmd|ps1)$/i.test(entry.name)
       )
         fail(

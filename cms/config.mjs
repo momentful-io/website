@@ -102,11 +102,22 @@ export default {
           default: 100,
         },
         {
+          name: 'section',
+          label: 'Homepage section',
+          widget: 'select',
+          required: false,
+          options: [
+            { label: 'Projects', value: 'projects' },
+            { label: 'Specs', value: 'specs' },
+          ],
+          hint: 'Optional. Without a section the card appears under Projects.',
+        },
+        {
           name: 'logo',
           label: 'Logo',
           widget: 'select',
           required: false,
-          options: ['calendify', 'skedz'],
+          options: ['calendify', 'date', 'skedz', 'tidkula'],
           hint: 'Optional. Without a logo the project card uses the standard project icon.',
         },
         body,

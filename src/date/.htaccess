@@ -1,0 +1,15 @@
+Options -MultiViews
+Header always set Access-Control-Allow-Origin "*"
+RewriteEngine On
+RewriteRule ^latest/?$ /date/0.0.1/ [R=302,L]
+RewriteRule ^context/0\.0\.1$ 0.0.1/contexts/date-0.0.1.jsonld [END]
+RewriteRule ^vocab$ 0.0.1/vocab/date-0.0.1.jsonld [END]
+RewriteRule ^schemas/0\.0\.1/(date|publication|descriptor-response|feed-response|search-response|submission-request|submission-response)\.schema\.json$ 0.0.1/schemas/$1.schema.json [END]
+RewriteRule ^profiles/(core|rpde|search|submission)/0\.0\.1$ /date/0.0.1/#5-service-descriptor [R=303,L,NE]
+RewriteRule ^problems/(invalid-request|unauthenticated|publisher-not-allowed|not-found|revision-conflict|resync-required|search-cursor-expired|payload-too-large|unsupported-media-type|invalid-publication|unsupported-extension|rate-limited|temporarily-unavailable)$ /date/0.0.1/#11-limits-and-errors [R=303,L,NE]
+<FilesMatch "\.jsonld$">
+    ForceType application/ld+json
+</FilesMatch>
+<FilesMatch "\.schema\.json$">
+    ForceType application/schema+json
+</FilesMatch>

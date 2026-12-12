@@ -1,3 +1,4 @@
+import { registerDate } from './scripts/date.mjs';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 const icons = {
@@ -11,6 +12,7 @@ const icons = {
   github: 'ionicons-icons/logo-github.svg',
 };
 export default function (config) {
+  registerDate(config);
   // Fail the build if the local font package is incomplete.
   readFileSync(
     'node_modules/@fontsource-variable/roboto/files/roboto-latin-wght-normal.woff2',
@@ -19,15 +21,21 @@ export default function (config) {
   config.addPreprocessor('drafts', 'md', (data) => {
     if (data.draft) return false;
   });
-  config.addCollection('projects', (collection) =>
+  // Homepage cards: project pages under "Projects", or under "Specs"
+  // with `section: specs` in their front matter.
+  const cards = (collection, section) =>
     collection
       .getFilteredByGlob('src/projects/*.md')
+      .filter((item) => (item.data.section ?? 'projects') === section)
       .sort(
         (a, b) =>
           (a.data.order ?? 100) - (b.data.order ?? 100) ||
           a.url.localeCompare(b.url),
-      ),
+      );
+  config.addCollection('projects', (collection) =>
+    cards(collection, 'projects'),
   );
+  config.addCollection('specs', (collection) => cards(collection, 'specs'));
   config.addCollection('sitemap', (collection) =>
     collection
       .getAll()

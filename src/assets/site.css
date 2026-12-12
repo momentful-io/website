@@ -90,6 +90,7 @@
 }
 html {
   scroll-padding-top: 20px;
+  overflow-y: scroll;
 }
 body {
   margin: 0;
