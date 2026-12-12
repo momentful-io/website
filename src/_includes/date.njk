@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  <style>{% raw %}
+body{margin:0 auto;max-width:50em;padding:1.6em 1.5em 4em;font:16px/1.5 sans-serif;color:#000;background:#fff;overflow-wrap:break-word}
+h1,h2,h3{color:#005a9c;font-weight:normal;line-height:1.2}
+h1{font-size:2.2em;margin:0}
+h1+p{font-size:1.3em;color:#005a9c;margin:.3em 0}
+h1+p strong{font-weight:normal}
+h2{font-size:1.5em;margin:2.2em 0 .6em}
+h3{font-size:1.2em;margin:1.8em 0 .5em}
+a{color:#034575}
+dl{margin:1em 0}dt{font-weight:bold}dd{margin:0 0 .3em 2em}
+hr{border:0;border-top:1px solid silver;margin:1.5em 0}
+table{border-collapse:collapse;margin:1em 0}
+th,td{border-bottom:1px solid silver;padding:.35em .8em;text-align:left;vertical-align:top}
+th{border-bottom:2px solid #005a9c}
+code,pre{font-family:Menlo,Consolas,"DejaVu Sans Mono",monospace;font-size:.88em}
+pre{border-left:.5em solid #e0cb52;background:#fcfaee;padding:.8em;overflow:auto}
+pre.text{border:0;background:none;padding:0}
+blockquote{border-left:.5em solid #52e052;background:#e9fbe9;margin:1em 0;padding:.4em 1em}
+#contents-list ul{list-style:none;padding-left:1em}
+@media(max-width:50em){table{display:block;overflow-x:auto}}
+@media(min-width:78em){body{margin-left:27em}
+#contents-list{position:fixed;top:0;left:0;bottom:0;width:22em;overflow:auto;background:#f7f8f9;box-shadow:-.1em 0 .25em rgba(0,0,0,.1) inset;padding:1.5em 1em;box-sizing:border-box;font-size:.95em}
+#contents-list h2{margin-top:0}}
+:root{color-scheme:light dark}
+@media(prefers-color-scheme:dark){
+body{color:#e3e3e3;background:#121417}
+h1,h2,h3,h1+p{color:#8ab4f8}
+a{color:#9cc8ff}
+hr,th,td{border-color:#3c4043}
+th{border-bottom-color:#8ab4f8}
+pre{background:#23211a;border-left-color:#a8922f}
+blockquote{background:#16261a;border-left-color:#3f9f4f}}
+@media(prefers-color-scheme:dark) and (min-width:78em){#contents-list{background:#1b1e22}}
+{% endraw %}</style>
+</head>
+<body>{{ content | safe }}
+</body>
+</html>

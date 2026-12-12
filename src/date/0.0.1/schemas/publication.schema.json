@@ -1,0 +1,5 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://momentful.io/date/schemas/0.0.1/publication.schema.json",
+  "$ref": "https://momentful.io/date/schemas/0.0.1/date.schema.json#/$defs/publication"
+}

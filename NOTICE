@@ -5,7 +5,7 @@ This repository contains material under different terms.
 
 1. Source code: Apache License 2.0 (see LICENSE)
 
-   Everything not listed under 2. to 4., in particular scripts/, cms/,
+   Everything not listed under 2. to 5., in particular scripts/, cms/,
    eleventy.config.js, src/_includes/, src/_data/, src/assets/site.css,
    src/assets/site.js, src/robots.njk, src/sitemap.njk and the project
    documentation (README.md).
@@ -24,7 +24,7 @@ This repository contains material under different terms.
 3. Logos: not covered by 1. or 2.
 
    src/assets/graphics/logos/ contains the Momentful I/O, Calendify,
-   and Skedz logos. They are not freely licensed. Their use is
+   Skedz and DATE logos. They are not freely licensed. Their use is
    governed by the Branding & Trademarks policy in src/pages/branding.md,
    published at https://momentful.io/branding/.
 
@@ -48,3 +48,9 @@ This repository contains material under different terms.
 
 Contributions are accepted under the same terms: code under the
 Apache License 2.0, website content under CC BY-SA 4.0.
+
+5. DATE specification and artifacts
+
+   src/date/0.0.1/ contains DATE, Copyright © 2026 Yoveno GmbH,
+   under Creative Commons Attribution 4.0 (CC BY 4.0).
+   See src/date/0.0.1/LICENSE. This differs from the website content license.

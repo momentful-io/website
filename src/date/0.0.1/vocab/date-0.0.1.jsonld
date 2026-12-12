@@ -1,0 +1,324 @@
+{
+  "@context": {
+    "@vocab": "https://momentful.io/date/vocab#",
+    "id": "@id",
+    "type": "@type",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "subClassOf": {
+      "@id": "rdfs:subClassOf",
+      "@type": "@id"
+    },
+    "label": "rdfs:label",
+    "comment": "rdfs:comment"
+  },
+  "@graph": [
+    {
+      "id": "https://momentful.io/date/vocab#Publication",
+      "type": "rdfs:Class",
+      "subClassOf": "https://schema.org/Thing",
+      "label": "Publication",
+      "comment": "A document with which a Publisher announces something, such as a calendar or an event, or takes back an earlier announcement."
+    },
+    {
+      "id": "https://momentful.io/date/vocab#Service",
+      "type": "rdfs:Class",
+      "subClassOf": "https://schema.org/Service",
+      "label": "Service descriptor",
+      "comment": "A description of a Publisher or an Index."
+    },
+    {
+      "id": "https://momentful.io/date/vocab#SearchPage",
+      "type": "rdfs:Class",
+      "subClassOf": "https://schema.org/ItemList",
+      "label": "Search page",
+      "comment": "One page of search results."
+    },
+    {
+      "id": "https://momentful.io/date/vocab#Event",
+      "type": "rdfs:Class",
+      "subClassOf": "https://schema.org/Event",
+      "label": "Event",
+      "comment": "A single event with a fixed date, such as a concert. A recurring event is published as several events."
+    },
+    {
+      "id": "https://momentful.io/date/vocab#Session",
+      "type": "rdfs:Class",
+      "subClassOf": "https://schema.org/Event",
+      "label": "Session",
+      "comment": "A part of a schedule, such as a talk or a workshop."
+    },
+    {
+      "id": "https://momentful.io/date/vocab#Calendar",
+      "type": "rdfs:Class",
+      "subClassOf": "https://schema.org/Collection",
+      "label": "Calendar",
+      "comment": "A list of single events with fixed dates."
+    },
+    {
+      "id": "https://momentful.io/date/vocab#Schedule",
+      "type": "rdfs:Class",
+      "subClassOf": "https://schema.org/Collection",
+      "label": "Schedule",
+      "comment": "The schedule of a conference, a festival or another event: its sessions with fixed dates. Unlike schema:Schedule, it is not a recurrence rule."
+    },
+    {
+      "id": "https://momentful.io/date/vocab#Programme",
+      "type": "rdfs:Class",
+      "subClassOf": "https://schema.org/Collection",
+      "label": "Programme",
+      "comment": "A programme that each person starts on a date of their choice, such as a course or a training programme."
+    },
+    {
+      "id": "https://momentful.io/date/vocab#publisher",
+      "type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property",
+      "label": "publisher",
+      "comment": "The Publisher of a Publication; not an Index that forwards it."
+    },
+    {
+      "id": "https://momentful.io/date/vocab#revision",
+      "type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property",
+      "label": "revision",
+      "comment": "The version number of a Publication."
+    },
+    {
+      "id": "https://momentful.io/date/vocab#status",
+      "type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property",
+      "label": "status",
+      "comment": "Whether a Publication is active or has been withdrawn."
+    },
+    {
+      "id": "https://momentful.io/date/vocab#record",
+      "type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property",
+      "label": "record",
+      "comment": "The description that a Publication contains."
+    },
+    {
+      "id": "https://momentful.io/date/vocab#reason",
+      "type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property",
+      "label": "reason",
+      "comment": "The reason for a withdrawal."
+    },
+    {
+      "id": "https://momentful.io/date/vocab#structure",
+      "type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property",
+      "label": "structure",
+      "comment": "Whether a Publication is a Collection or an Entry."
+    },
+    {
+      "id": "https://momentful.io/date/vocab#contentTypes",
+      "type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property",
+      "label": "contentTypes",
+      "comment": "The types of the content."
+    },
+    {
+      "id": "https://momentful.io/date/vocab#sourceType",
+      "type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property",
+      "label": "sourceType",
+      "comment": "The type of content in the Publisher's own system."
+    },
+    {
+      "id": "https://momentful.io/date/vocab#subject",
+      "type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property",
+      "label": "subject",
+      "comment": "The thing that a Publication describes. Several Publications can have the same subject."
+    },
+    {
+      "id": "https://momentful.io/date/vocab#defaultLanguage",
+      "type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property",
+      "label": "defaultLanguage",
+      "comment": "The preferred language if a text is available in several languages."
+    },
+    {
+      "id": "https://momentful.io/date/vocab#time",
+      "type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property",
+      "label": "time",
+      "comment": "When something takes place."
+    },
+    {
+      "id": "https://momentful.io/date/vocab#kind",
+      "type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property",
+      "label": "kind",
+      "comment": "The kind of time: interval, start, instant or date."
+    },
+    {
+      "id": "https://momentful.io/date/vocab#at",
+      "type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property",
+      "label": "at",
+      "comment": "A single point in time."
+    },
+    {
+      "id": "https://momentful.io/date/vocab#timezone",
+      "type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property",
+      "label": "timezone",
+      "comment": "The name of an IANA time zone."
+    },
+    {
+      "id": "https://momentful.io/date/vocab#representations",
+      "type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property",
+      "label": "representations",
+      "comment": "Links to machine-readable details."
+    },
+    {
+      "id": "https://momentful.io/date/vocab#profile",
+      "type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property",
+      "label": "profile",
+      "comment": "A URI that identifies a format or a part of DATE."
+    },
+    {
+      "id": "https://momentful.io/date/vocab#scope",
+      "type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property",
+      "label": "scope",
+      "comment": "What a linked document contains: an occurrence, an item or a collection."
+    },
+    {
+      "id": "https://momentful.io/date/vocab#selector",
+      "type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property",
+      "label": "selector",
+      "comment": "Where to find an Entry in a linked document."
+    },
+    {
+      "id": "https://momentful.io/date/vocab#media",
+      "type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property",
+      "label": "media",
+      "comment": "Images."
+    },
+    {
+      "id": "https://momentful.io/date/vocab#role",
+      "type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property",
+      "label": "role",
+      "comment": "The purpose of an image: icon, thumbnail or banner."
+    },
+    {
+      "id": "https://momentful.io/date/vocab#alt",
+      "type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property",
+      "label": "alt",
+      "comment": "The alternative text of an image."
+    },
+    {
+      "id": "https://momentful.io/date/vocab#topics",
+      "type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property",
+      "label": "topics",
+      "comment": "URIs that identify topics."
+    },
+    {
+      "id": "https://momentful.io/date/vocab#extensions",
+      "type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property",
+      "label": "extensions",
+      "comment": "Additional data. Each key is the URI of an extension."
+    },
+    {
+      "id": "https://momentful.io/date/vocab#requiredExtensions",
+      "type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property",
+      "label": "requiredExtensions",
+      "comment": "The extensions that an application needs to support."
+    },
+    {
+      "id": "https://momentful.io/date/vocab#protocolVersion",
+      "type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property",
+      "label": "protocolVersion",
+      "comment": "The version of DATE."
+    },
+    {
+      "id": "https://momentful.io/date/vocab#profiles",
+      "type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property",
+      "label": "profiles",
+      "comment": "The parts of DATE that a service supports."
+    },
+    {
+      "id": "https://momentful.io/date/vocab#roles",
+      "type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property",
+      "label": "roles",
+      "comment": "The roles of a service: publisher, index or both."
+    },
+    {
+      "id": "https://momentful.io/date/vocab#feeds",
+      "type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property",
+      "label": "feeds",
+      "comment": "The feeds of a service."
+    },
+    {
+      "id": "https://momentful.io/date/vocab#epoch",
+      "type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property",
+      "label": "epoch",
+      "comment": "A UUID that changes when a feed is replaced."
+    },
+    {
+      "id": "https://momentful.io/date/vocab#minCursor",
+      "type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property",
+      "label": "minCursor",
+      "comment": "Always 0, because clients can read a feed from the beginning at any time."
+    },
+    {
+      "id": "https://momentful.io/date/vocab#pollInterval",
+      "type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property",
+      "label": "pollInterval",
+      "comment": "The number of seconds that a client has to wait between two checks for changes."
+    },
+    {
+      "id": "https://momentful.io/date/vocab#search",
+      "type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property",
+      "label": "search",
+      "comment": "The URL for searches."
+    },
+    {
+      "id": "https://momentful.io/date/vocab#submission",
+      "type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property",
+      "label": "submission",
+      "comment": "The URL for submissions."
+    },
+    {
+      "id": "https://momentful.io/date/vocab#coverage",
+      "type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property",
+      "label": "coverage",
+      "comment": "Periods for which the Publications are complete."
+    },
+    {
+      "id": "https://momentful.io/date/vocab#from",
+      "type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property",
+      "label": "from",
+      "comment": "The start of a period."
+    },
+    {
+      "id": "https://momentful.io/date/vocab#until",
+      "type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property",
+      "label": "until",
+      "comment": "The end of a period; it is not part of the period."
+    },
+    {
+      "id": "https://momentful.io/date/vocab#complete",
+      "type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property",
+      "label": "complete",
+      "comment": "Whether the Publications are complete for a period."
+    },
+    {
+      "id": "https://momentful.io/date/vocab#asOf",
+      "type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property",
+      "label": "asOf",
+      "comment": "The time at which a response was created."
+    },
+    {
+      "id": "https://momentful.io/date/vocab#next",
+      "type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property",
+      "label": "next",
+      "comment": "The URL of the next page."
+    },
+    {
+      "id": "https://momentful.io/date/vocab#relations",
+      "type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property",
+      "label": "relations",
+      "comment": "Relations to other Publications."
+    },
+    {
+      "id": "https://momentful.io/date/vocab#predicate",
+      "type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property",
+      "label": "predicate",
+      "comment": "The type of a relation."
+    },
+    {
+      "id": "https://momentful.io/date/vocab#target",
+      "type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property",
+      "label": "target",
+      "comment": "The target of a relation."
+    }
+  ]
+}

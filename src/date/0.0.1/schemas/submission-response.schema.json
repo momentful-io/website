@@ -1,0 +1,7 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://momentful.io/date/schemas/0.0.1/submission-response.schema.json",
+  "$ref": "https://momentful.io/date/schemas/0.0.1/date.schema.json#/$defs/submissionResponse",
+  "title": "SubmissionResponse",
+  "description": "Sent by an Index to the submitting Publisher or exporting Index to acknowledge each submitted item."
+}

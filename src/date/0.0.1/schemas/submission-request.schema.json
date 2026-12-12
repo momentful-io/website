@@ -1,0 +1,7 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://momentful.io/date/schemas/0.0.1/submission-request.schema.json",
+  "$ref": "https://momentful.io/date/schemas/0.0.1/date.schema.json#/$defs/submissionRequest",
+  "title": "SubmissionRequest",
+  "description": "Sent by a Publisher or exporting Index to an Index to submit content and path deletions."
+}

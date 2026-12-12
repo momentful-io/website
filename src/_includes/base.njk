@@ -29,9 +29,9 @@
   <main id="main" tabindex="-1">
     {% if homepage %}
       <section class="hero"><div class="wide"><h1>{{ heading }}</h1><p>{{ introduction }}</p><a class="learn-more" href="/mission/">Learn more<span class="visually-hidden"> about our mission</span></a></div></section>
-      <section class="projects wide" id="projects" aria-labelledby="projects-title"><h2 id="projects-title">Projects</h2>
-        <div class="project-list">{% for project in collections.projects %}<a class="project-card" href="{{ project.url }}">{% if project.data.logo %}{% graphic project.data.logo, 'logo' %}{% else %}{% graphic 'projects' %}{% endif %}<div class="card-copy"><h3>{{ project.data.name }}</h3><p>{{ project.data.summary }}</p></div>{% graphic 'arrow' %}</a>{% endfor %}</div>
-      </section>
+      {% for group in [{ id: 'projects', title: 'Projects', items: collections.projects }, { id: 'specs', title: 'Specs', items: collections.specs }] %}{% if group.items.length %}<section class="projects wide" id="{{ group.id }}" aria-labelledby="{{ group.id }}-title"><h2 id="{{ group.id }}-title">{{ group.title }}</h2>
+        <div class="project-list">{% for project in group.items %}<a class="project-card" href="{{ project.url }}">{% if project.data.logo %}{% graphic project.data.logo, 'logo' %}{% else %}{% graphic 'projects' %}{% endif %}<div class="card-copy"><h3>{{ project.data.name }}</h3><p>{{ project.data.summary }}</p></div>{% graphic 'arrow' %}</a>{% endfor %}</div>
+      </section>{% endif %}{% endfor %}
     {% else %}
       <div class="page-hero"><div class="article-heading{% if logo %} with-logo{% endif %}">{% if bubbles %}<button type="button" class="logo-button" data-bubbles="{{ bubbles }}" data-bubbles-count="25" aria-label="Let bubbles rise from the {{ title }} logo">{% graphic logo, 'logo' %}</button>{% elif logo %}{% graphic logo, 'logo' %}{% endif %}<div><h1>{{ heading or title }}</h1>{% if subtitle %}<p>{{ subtitle }}</p>{% endif %}</div></div></div>
       <article class="article-content">{{ content | safe }}{% if project or logo %}<nav class="back-links" aria-label="Related pages"><a href="/">Homepage</a></nav>{% endif %}</article>
