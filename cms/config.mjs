@@ -117,7 +117,7 @@ export default {
           label: 'Logo',
           widget: 'select',
           required: false,
-          options: ['calendify', 'date', 'skedz', 'tidkula'],
+          options: ['calendify', 'date', 'skedz'],
           hint: 'Optional. Without a logo the project card uses the standard project icon.',
         },
         body,
