@@ -4,7 +4,7 @@ title: Branding & Trademarks
 permalink: /branding/
 ---
 
-The Momentful I/O, Calendify, Skedz and DATE logos are provided by Yoveno GmbH under the terms below, separately from the software licenses. The Skedz logo is adapted from the Calendify logo with Yoveno GmbH's permission. "Calendify" is a registered trademark of Yoveno GmbH.
+The Momentful I/O, Calendify, Skedz, Tidkula and DATE logos are provided by Yoveno GmbH under the terms below, separately from the software licenses. The Skedz logo is adapted from the Calendify logo with Yoveno GmbH's permission. "Calendify" is a registered trademark of Yoveno GmbH.
 
 ## Software
 
