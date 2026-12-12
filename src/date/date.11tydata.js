@@ -11,6 +11,6 @@ export default {
   layout: 'date.njk',
   eleventyComputed: {
     title: (data) => `DATE ${version(data)}`,
-    permalink: (data) => `/date/${version(data)}/index.html`,
+    permalink: (data) => `/date/${version(data)}/`,
   },
 };
