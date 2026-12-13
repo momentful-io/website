@@ -49,7 +49,7 @@
   /* Navigation and inline link colors meet WCAG AA on their light backgrounds. */
   --nav: #767676;
   --link: #d1005a;
-  --hero-link: #ff0066;
+  --hero-link: #E6005C;
   --border-opacity: 0;
   --focus: #005fcc;
 }
@@ -65,6 +65,7 @@
   --muted: #a6a6a6;
   --nav: #8c8c8c;
   --link: #ff0066;
+  --hero-link: var(--link);
   --border-opacity: 1;
   --focus: #80bdff;
 }
@@ -81,6 +82,7 @@
     --muted: #a6a6a6;
     --nav: #8c8c8c;
     --link: #ff0066;
+    --hero-link: var(--link);
     --border-opacity: 1;
     --focus: #80bdff;
   }

@@ -16,8 +16,8 @@
 </head>
 {% set bubbles = logoBubbles[logo] if logo else '' %}
 <body class="{% if homepage %}home{% else %}inner{% endif %}">
-  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
+    <a class="skip-link" href="#main">Skip to content</a>
     <div class="header-inner">
       <a class="brand" href="/">{% graphic 'momentful-io', 'logo' %}<span><strong>Momentful</strong> I/O</span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Open navigation" hidden>{% graphic 'menu' %}</button>
