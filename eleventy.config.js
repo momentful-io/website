@@ -43,6 +43,7 @@ export default function (config) {
       .sort((a, b) => a.url.localeCompare(b.url)),
   );
   config.addPassthroughCopy('src/assets');
+  config.addPassthroughCopy({ 'src/.htaccess': '.htaccess' });
   config.addShortcode('assetUrl', (filename) => {
     const version = createHash('sha256')
       .update(readFileSync(`src/assets/${filename}`))
