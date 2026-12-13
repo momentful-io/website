@@ -18,3 +18,4 @@ Version 0.0.1 is an alpha version. Later versions may be incompatible.
 
 - [Specification](/date/latest/)
 - [Repository on GitHub](https://github.com/momentful-io/date-protocol)
+- [Zenodo (DOI)](https://doi.org/10.5281/zenodo.25138309)
