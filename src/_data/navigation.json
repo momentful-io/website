@@ -2,7 +2,7 @@
   { "label": "Mission", "url": "/mission/", "icon": "mission" },
   { "label": "Projects", "url": "/", "icon": "projects" },
   {
-    "label": "GitHub",
+    "label": "Repository",
     "url": "https://github.com/momentful-io",
     "icon": "github"
   }
