@@ -231,28 +231,25 @@ export async function collectFiles(output) {
   const files = [];
   async function walk(directory) {
     for (const entry of await readdir(directory, { withFileTypes: true })) {
-      const dateRules = entry.isFile() && relative(output, resolve(directory, entry.name))
-        .split(sep).join('/') === 'date/.htaccess';
+      const path = resolve(directory, entry.name);
+      const relativePath = relative(output, path).split(sep).join('/');
+      const apacheRules =
+        entry.isFile() && ['.htaccess', 'date/.htaccess'].includes(relativePath);
       // A misplaced credential/source file must stop deployment, rather than be silently sent.
       if (
-        (!dateRules && /^\.|^(?:cms|editor|node_modules|src|scripts|tests)$/i.test(
-          entry.name,
-        )) ||
+        (entry.name.startsWith('.') && !apacheRules) ||
+        /^(?:cms|editor|node_modules|src|scripts|tests)$/i.test(entry.name) ||
         /\.(?:pem|ppk|key|env|md|mjs|cmd|ps1)$/i.test(entry.name)
       )
         fail(
           'Unexpected private or build-related file in _site. Check the build. No files were uploaded.',
         );
-      const path = resolve(directory, entry.name);
       const info = await lstat(path);
       if (info.isSymbolicLink())
         fail('Symbolic links in _site are not allowed.');
       if (info.isDirectory()) await walk(path);
       else if (info.isFile())
-        files.push({
-          local: path,
-          relative: relative(output, path).split(sep).join('/'),
-        });
+        files.push({ local: path, relative: relativePath });
       else fail('Unsupported file type in _site.');
     }
   }

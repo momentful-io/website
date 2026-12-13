@@ -1,0 +1,26 @@
+# Only text formats benefit from compression here. WOFF2 is already compressed.
+<IfModule mod_filter.c>
+    <IfModule mod_brotli.c>
+        AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/css text/javascript application/javascript image/svg+xml text/xml application/xml application/json application/ld+json application/schema+json
+    </IfModule>
+    <IfModule mod_deflate.c>
+        AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript image/svg+xml text/xml application/xml application/json application/ld+json application/schema+json
+    </IfModule>
+</IfModule>
+
+<IfModule mod_headers.c>
+    # Revalidate HTML so each release can reference new asset URLs.
+    <FilesMatch "\.html$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+
+    # The assetUrl shortcode appends the first 16 hex digits of the content hash.
+    <If "%{REQUEST_URI} =~ m#^/assets/.+\.(css|js|svg|woff2)$#">
+        Header set Cache-Control "public, max-age=86400"
+        Header set Cache-Control "public, max-age=31536000, immutable" "expr=%{QUERY_STRING} =~ /^v=[0-9a-f]{16}$/"
+    </If>
+
+    # ETags & Keep-Alive
+    Header set Connection keep-alive
+    Header unset ETag
+</IfModule>
