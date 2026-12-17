@@ -34,7 +34,7 @@
       </section>{% endif %}{% endfor %}
     {% else %}
       <div class="page-hero"><div class="article-heading{% if logo %} with-logo{% endif %}">{% if bubbles %}<button type="button" class="logo-button" data-bubbles="{{ bubbles }}" data-bubbles-count="25" aria-label="Let bubbles rise from the {{ title }} logo">{% graphic logo, 'logo' %}</button>{% elif logo %}{% graphic logo, 'logo' %}{% endif %}<div><h1>{{ heading or title }}</h1>{% if subtitle %}<p>{{ subtitle }}</p>{% endif %}</div></div></div>
-      <article class="article-content">{{ content | safe }}{% if project or logo %}<nav class="back-links" aria-label="Related pages"><a href="/">Homepage</a></nav>{% endif %}</article>
+      <article class="article-content">{{ content | safe }}</article>
     {% endif %}
   </main>
   <footer class="site-footer"><div class="theme-control" hidden><label for="theme">Theme:</label><span class="select-wrap"><select id="theme" name="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>{% graphic 'chevron' %}</span></div><a href="/imprint/">Imprint</a> <a href="/branding/">Branding</a></footer>
